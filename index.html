@@ -69,7 +69,10 @@
         <button data-nav="employer" class="nav-btn whitespace-nowrap px-2.5 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5">
           <i data-lucide="building-2" class="w-4 h-4"></i> Employer Hub
         </button>
-        <button data-nav="admin" class="nav-btn whitespace-nowrap px-2.5 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5">
+        <button data-nav="account" class="nav-btn whitespace-nowrap px-2.5 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5">
+          <i data-lucide="user-cog" class="w-4 h-4"></i> My Account
+        </button>
+        <button id="nav-admin-btn" data-nav="admin" class="hidden nav-btn whitespace-nowrap px-2.5 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5">
           <i data-lucide="shield-alert" class="w-4 h-4"></i> Admin
           <span id="badge-issues" class="text-xs px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-700 font-semibold">0</span>
         </button>
@@ -110,7 +113,10 @@
       <button data-nav="employer" class="nav-btn-mobile w-full text-left px-3 py-2 rounded-lg text-sm font-medium flex items-center justify-between">
         <span class="flex items-center gap-2"><i data-lucide="building-2" class="w-4 h-4"></i> Employer Hub</span>
       </button>
-      <button data-nav="admin" class="nav-btn-mobile w-full text-left px-3 py-2 rounded-lg text-sm font-medium flex items-center justify-between">
+      <button data-nav="account" class="nav-btn-mobile w-full text-left px-3 py-2 rounded-lg text-sm font-medium flex items-center justify-between">
+        <span class="flex items-center gap-2"><i data-lucide="user-cog" class="w-4 h-4"></i> My Account</span>
+      </button>
+      <button id="nav-admin-mobile" data-nav="admin" class="hidden nav-btn-mobile w-full text-left px-3 py-2 rounded-lg text-sm font-medium flex items-center justify-between">
         <span class="flex items-center gap-2"><i data-lucide="shield-alert" class="w-4 h-4"></i> Admin Console</span>
         <span id="badge-issues-mobile" class="text-xs px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-semibold">0</span>
       </button>
@@ -137,7 +143,7 @@
         <div class="relative z-10 p-6 sm:p-10 max-w-3xl space-y-4">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs font-semibold">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span id="hero-open-count">8</span> Active Opportunities Across All 10 States &amp; 3 Areas
+            <span>Opportunities available all over South Sudan</span>
           </div>
           <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
             Find careers &amp; hire talent across <span class="text-emerald-400">South Sudan</span>
@@ -461,6 +467,142 @@
         <div id="admin-users-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
       </div>
     </section>
+
+    <!-- VIEW: MY ACCOUNT & SETTINGS -->
+    <section id="view-account" class="hidden space-y-6">
+      <!-- Guest prompt when not signed in -->
+      <div id="account-guest-card" class="hidden bg-white rounded-2xl border border-slate-200 p-8 sm:p-10 text-center space-y-4 shadow-sm">
+        <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
+          <i data-lucide="user-circle" class="w-7 h-7"></i>
+        </div>
+        <h2 class="text-xl font-bold text-slate-900">Sign in to access My Account</h2>
+        <p class="text-sm text-slate-500 max-w-md mx-auto">Create an Employee or Employer account to manage your profile, upload your CV, track application progress, reply to messages, and customize job alerts.</p>
+        <div class="flex items-center justify-center gap-3 pt-1">
+          <button id="btn-acc-register" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 shadow-sm">Create Account</button>
+          <button id="btn-acc-signin" class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 text-sm font-semibold hover:bg-slate-50">Sign In</button>
+        </div>
+      </div>
+
+      <!-- Signed-in Account Dashboard -->
+      <div id="account-dashboard" class="hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="text-2xl font-bold text-slate-900">My Account</h2>
+              <span id="acc-role-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Employee</span>
+            </div>
+            <p class="text-sm text-slate-500">Manage your profile, resume/CV, application progress, messages, and preferences.</p>
+          </div>
+          <button id="btn-acc-signout" class="self-start sm:self-center px-4 py-2 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50">Sign Out</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Left Column: Profile & CV & Settings -->
+          <div class="space-y-6 lg:col-span-1">
+            <!-- Profile Info Form -->
+            <form id="account-profile-form" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3.5">
+              <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="user" class="w-4 h-4 text-emerald-600"></i> Personal Information
+              </h3>
+              <div>
+                <label for="acc-name" class="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
+                <input id="acc-name" required type="text" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+              <div>
+                <label for="acc-email" class="block text-xs font-semibold text-slate-700 mb-1">Email</label>
+                <input id="acc-email" disabled type="email" class="w-full rounded-lg border border-slate-200 bg-slate-100 text-slate-500 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label for="acc-phone" class="block text-xs font-semibold text-slate-700 mb-1">Phone Number</label>
+                <input id="acc-phone" required type="tel" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+              <div>
+                <label for="acc-location" class="block text-xs font-semibold text-slate-700 mb-1">State / City</label>
+                <select id="acc-location" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+              </div>
+              <div id="acc-org-wrap" class="hidden">
+                <label for="acc-org" class="block text-xs font-semibold text-slate-700 mb-1">Organization</label>
+                <input id="acc-org" type="text" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+              <div>
+                <label for="acc-headline" class="block text-xs font-semibold text-slate-700 mb-1">Professional Headline / Bio</label>
+                <textarea id="acc-headline" rows="2" placeholder="e.g. Civil Engineer with 4 years WASH experience in Upper Nile" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+              </div>
+              <div>
+                <label for="acc-skills" class="block text-xs font-semibold text-slate-700 mb-1">Skills (comma-separated)</label>
+                <input id="acc-skills" type="text" placeholder="e.g. Project Management, Arabic, AutoCAD" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700">Save Profile</button>
+            </form>
+
+            <!-- Resume / CV Card -->
+            <div id="acc-cv-card" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+              <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="file-text" class="w-4 h-4 text-emerald-600"></i> My Resume / CV
+              </h3>
+              <p class="text-xs text-slate-500">Upload your CV once to auto-attach when applying and inspect it anytime.</p>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                <span class="text-slate-500">Current file:</span>
+                <strong id="acc-cv-filename" class="text-slate-800 block mt-0.5">None uploaded</strong>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" id="btn-acc-inspect-cv" class="hidden flex-1 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-800 hover:bg-slate-50">Inspect CV</button>
+                <label class="flex-1 text-center cursor-pointer py-2 px-3 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-emerald-600 transition-colors">
+                  Upload / Replace CV
+                  <input id="acc-cv-upload" type="file" accept=".pdf,.doc,.docx,.txt,image/*" class="hidden" />
+                </label>
+              </div>
+            </div>
+
+            <!-- Settings & Preferences -->
+            <form id="account-settings-form" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3.5">
+              <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="sliders" class="w-4 h-4 text-emerald-600"></i> Preferences &amp; Security
+              </h3>
+              <label class="flex items-center justify-between gap-3 text-xs text-slate-700 cursor-pointer">
+                <span>Email &amp; SMS job alerts for South Sudan</span>
+                <input id="set-alerts" type="checkbox" class="w-4 h-4 accent-emerald-600 rounded" />
+              </label>
+              <label class="flex items-center justify-between gap-3 text-xs text-slate-700 cursor-pointer">
+                <span>Allow verified employers to view my profile</span>
+                <input id="set-visible" type="checkbox" class="w-4 h-4 accent-emerald-600 rounded" />
+              </label>
+              <div>
+                <label for="set-sector" class="block text-xs font-semibold text-slate-700 mb-1">Preferred Job Sector</label>
+                <select id="set-sector" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                  <option value="">Any Sector</option>
+                </select>
+              </div>
+              <div>
+                <label for="set-new-password" class="block text-xs font-semibold text-slate-700 mb-1">New Password (optional)</label>
+                <input id="set-new-password" type="password" minlength="6" placeholder="Leave blank to keep current" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800">Save Settings</button>
+            </form>
+          </div>
+
+          <!-- Right Column: Application Progress & Messages Inbox -->
+          <div class="space-y-6 lg:col-span-2">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                  <i data-lucide="activity" class="w-4 h-4 text-emerald-600"></i> Application Progress Tracker
+                </h3>
+                <span id="acc-apps-count" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">0 applications</span>
+              </div>
+              <div id="acc-progress-list" class="space-y-3"></div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+              <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="message-square" class="w-4 h-4 text-emerald-600"></i> Messages &amp; Replies
+              </h3>
+              <div id="acc-messages-inbox" class="space-y-2.5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Footer -->
@@ -516,7 +658,19 @@
 
         <hr class="border-slate-200" />
 
-        <!-- Application Form -->
+        <!-- Application Form (Gated behind Account) -->
+        <div id="apply-auth-gate" class="hidden rounded-xl bg-slate-50 border border-slate-200 p-5 text-center space-y-3">
+          <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
+            <i data-lucide="lock" class="w-5 h-5"></i>
+          </div>
+          <h4 class="text-sm font-bold text-slate-900">Sign in or create an account to apply</h4>
+          <p class="text-xs text-slate-500 max-w-md mx-auto">Creating an account lets you attach your CV, track your application progress, and reply directly to employers.</p>
+          <div class="flex items-center justify-center gap-2.5">
+            <button type="button" id="btn-gate-register" class="px-4 py-2 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700">Create Account</button>
+            <button type="button" id="btn-gate-signin" class="px-4 py-2 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs font-semibold hover:bg-slate-50">Sign In</button>
+          </div>
+        </div>
+
         <div id="apply-section">
           <h4 class="text-base font-bold text-slate-900 mb-3">Apply for this Position</h4>
           <form id="apply-form" class="space-y-3">
@@ -538,9 +692,16 @@
                 <input id="app-exp" required type="number" min="0" max="50" placeholder="e.g. 4" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
               </div>
             </div>
-            <div>
-              <label for="app-cv" class="block text-xs font-semibold text-slate-700 mb-1">CV / LinkedIn / Portfolio Link (or filename)</label>
-              <input id="app-cv" type="text" placeholder="e.g. https://drive.google.com/... or Deng_Garang_CV.pdf" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="app-cv-file" class="block text-xs font-semibold text-slate-700 mb-1">Upload Resume / CV File (PDF, DOCX, Image)</label>
+                <input id="app-cv-file" type="file" accept=".pdf,.doc,.docx,.txt,image/*" class="w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100 border border-slate-300 rounded-lg p-1" />
+                <p id="app-saved-cv-hint" class="hidden text-[11px] text-emerald-700 mt-1"></p>
+              </div>
+              <div>
+                <label for="app-cv" class="block text-xs font-semibold text-slate-700 mb-1">Or Portfolio / LinkedIn Link</label>
+                <input id="app-cv" type="text" placeholder="e.g. https://linkedin.com/in/..." class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
             </div>
             <div>
               <label for="app-note" class="block text-xs font-semibold text-slate-700 mb-1">Cover Note *</label>
@@ -592,13 +753,28 @@
       </div>
 
       <div class="p-5 space-y-4">
-        <!-- Current Signed-In Banner -->
-        <div id="auth-current-banner" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 flex items-center justify-between gap-3">
-          <div>
-            <p class="text-xs font-semibold text-emerald-800">Signed in as <span id="auth-current-name"></span></p>
-            <p class="text-[11px] text-emerald-700"><span id="auth-current-role"></span> • <span id="auth-current-email"></span></p>
+        <!-- Current Signed-In Banner & Account CV -->
+        <div id="auth-current-banner" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-semibold text-emerald-800">Signed in as <span id="auth-current-name"></span></p>
+              <p class="text-[11px] text-emerald-700"><span id="auth-current-role"></span> • <span id="auth-current-email"></span></p>
+            </div>
+            <button id="btn-sign-out" class="px-3 py-1.5 rounded-lg bg-white border border-emerald-300 text-xs font-semibold text-emerald-800 hover:bg-emerald-100">Sign Out</button>
           </div>
-          <button id="btn-sign-out" class="px-3 py-1.5 rounded-lg bg-white border border-emerald-300 text-xs font-semibold text-emerald-800 hover:bg-emerald-100">Sign Out</button>
+          <div id="profile-cv-box" class="hidden pt-2 border-t border-emerald-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="text-xs text-emerald-900">
+              <span class="font-semibold">Account Resume/CV:</span>
+              <span id="profile-cv-name" class="text-emerald-700">None uploaded</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="btn-inspect-profile-cv" class="hidden px-2.5 py-1 rounded-lg bg-white border border-emerald-300 text-xs font-semibold text-emerald-800 hover:bg-emerald-100">Inspect CV</button>
+              <label class="cursor-pointer px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700">
+                Upload / Update CV
+                <input id="profile-cv-file" type="file" accept=".pdf,.doc,.docx,.txt,image/*" class="hidden" />
+              </label>
+            </div>
+          </div>
         </div>
 
         <!-- Tabs -->
@@ -656,6 +832,11 @@
             </div>
           </div>
 
+          <div id="reg-cv-wrap">
+            <label for="reg-cv-file" class="block text-xs font-semibold text-slate-700 mb-1">Upload Resume / CV (Optional — PDF, DOCX, or Image)</label>
+            <input id="reg-cv-file" type="file" accept=".pdf,.doc,.docx,.txt,image/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100 border border-slate-300 rounded-lg p-1.5" />
+          </div>
+
           <div>
             <label for="reg-password" class="block text-xs font-semibold text-slate-700 mb-1">Password *</label>
             <input id="reg-password" required type="password" minlength="6" placeholder="At least 6 characters" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
@@ -683,19 +864,15 @@
           </form>
 
           <div class="border-t border-slate-200 pt-3">
-            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Quick 1-Click Demo Accounts</p>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Quick Demo Accounts</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <button type="button" data-demo-user="usr-emp" class="p-2.5 rounded-xl border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50 text-left transition-colors">
-                <p class="text-xs font-bold text-slate-900">Employee</p>
+                <p class="text-xs font-bold text-slate-900">Employee Demo</p>
                 <p class="text-[11px] text-slate-500 truncate">Achol Mayen</p>
               </button>
               <button type="button" data-demo-user="usr-hirer" class="p-2.5 rounded-xl border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50 text-left transition-colors">
-                <p class="text-xs font-bold text-slate-900">Employer</p>
+                <p class="text-xs font-bold text-slate-900">Employer Demo</p>
                 <p class="text-[11px] text-slate-500 truncate">Upper Nile Relief</p>
-              </button>
-              <button type="button" data-demo-user="usr-admin" class="p-2.5 rounded-xl border border-rose-200 hover:border-rose-400 hover:bg-rose-50 text-left transition-colors">
-                <p class="text-xs font-bold text-rose-800">Admin</p>
-                <p class="text-[11px] text-rose-600 truncate">Platform Moderator</p>
               </button>
             </div>
           </div>
@@ -768,6 +945,57 @@
     </div>
   </div>
 
+  <!-- MODAL: DIRECT MESSAGING (HIRER <-> HIREE) -->
+  <div id="modal-chat" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-white border-b border-slate-200 px-5 py-4 flex items-center justify-between gap-3">
+        <div>
+          <h3 id="chat-title" class="text-base font-bold text-slate-900">Messages</h3>
+          <p id="chat-subtitle" class="text-xs text-slate-500"></p>
+        </div>
+        <div class="flex items-center gap-2">
+          <a id="chat-call-link" href="#" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold hover:bg-emerald-100">
+            <i data-lucide="phone" class="w-3.5 h-3.5"></i> Call
+          </a>
+          <button id="btn-close-chat" class="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100" aria-label="Close">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+      <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-2.5 bg-slate-50 min-h-[240px]"></div>
+      <div id="chat-quick-replies" class="px-4 py-2 bg-white border-t border-slate-100 flex items-center gap-1.5 overflow-x-auto">
+        <button type="button" data-quick-reply="Thank you! I am available for an interview." class="whitespace-nowrap text-[11px] px-2.5 py-1 rounded-full bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-700 font-medium">Available for interview</button>
+        <button type="button" data-quick-reply="Could you share the next steps and timeline?" class="whitespace-nowrap text-[11px] px-2.5 py-1 rounded-full bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-700 font-medium">Ask about timeline</button>
+        <button type="button" data-quick-reply="I have attached my updated CV for review." class="whitespace-nowrap text-[11px] px-2.5 py-1 rounded-full bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-700 font-medium">Confirm CV sent</button>
+      </div>
+      <form id="chat-form" class="p-3 bg-white border-t border-slate-200 flex items-center gap-2">
+        <input id="chat-input" required type="text" placeholder="Write a message..." class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 shrink-0">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CV / RESUME INSPECTOR -->
+  <div id="modal-cv" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-white border-b border-slate-200 px-5 py-4 flex items-center justify-between gap-3">
+        <div>
+          <h3 id="cv-modal-title" class="text-base font-bold text-slate-900">Resume / CV Preview</h3>
+          <p id="cv-modal-subtitle" class="text-xs text-slate-500"></p>
+        </div>
+        <div class="flex items-center gap-2">
+          <a id="cv-download-link" href="#" download class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> Download
+          </a>
+          <button id="btn-close-cv" class="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100" aria-label="Close">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+      <div id="cv-modal-body" class="p-5 overflow-y-auto flex-1 bg-slate-50"></div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2.5">
     <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
@@ -806,6 +1034,7 @@
     const SEED_JOBS = [
       {
         id: "job-1",
+        employerPhone: "+211 912 770 112",
         title: "WASH Programme Manager",
         organization: "Upper Nile Relief Partners",
         location: "Malakal, Upper Nile",
@@ -825,6 +1054,7 @@
       },
       {
         id: "job-2",
+        employerPhone: "+211 922 501 880",
         title: "Full-Stack Software Developer",
         organization: "Equatoria Digital Pay",
         location: "Juba, Central Equatoria",
@@ -1136,6 +1366,9 @@ create policy "Anyone can report an issue" on public.issues for insert with chec
 create policy "Admins manage all issues" on public.issues
   for all using (exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'));`;
 
+    // Add any authorized Admin email addresses here:
+    const ADMIN_EMAILS = ["admin@nilehire.ss", "founder@nilehire.ss"];
+
     const SEED_USERS = [
       {
         id: "usr-emp",
@@ -1214,6 +1447,25 @@ create policy "Admins manage all issues" on public.issues
       }
     ];
 
+    const SEED_MESSAGES = [
+      {
+        id: "msg-1",
+        appId: "app-101",
+        senderRole: "employer",
+        senderName: "Upper Nile Relief Partners",
+        text: "Hi Achol, we reviewed your WASH CV. Are you available for a call this week?",
+        sentAt: "2026-12-01 14:20"
+      },
+      {
+        id: "msg-2",
+        appId: "app-101",
+        senderRole: "employee",
+        senderName: "Achol Mayen",
+        text: "Yes, I am available anytime after 10:00 AM EAT.",
+        sentAt: "2026-12-01 15:05"
+      }
+    ];
+
     const STORAGE_KEY = "nilehire_ss_v2";
 
     let state = {
@@ -1226,6 +1478,8 @@ create policy "Admins manage all issues" on public.issues
       savedIds: [],
       users: [],
       issues: [],
+      messages: [],
+      activeChatAppId: null,
       currentUserId: null,
       selectedJobId: null,
       filters: {
@@ -1256,6 +1510,7 @@ create policy "Admins manage all issues" on public.issues
           state.savedIds = Array.isArray(parsed.savedIds) ? parsed.savedIds : [];
           state.users = Array.isArray(parsed.users) && parsed.users.length ? parsed.users : [...SEED_USERS];
           state.issues = Array.isArray(parsed.issues) ? parsed.issues : [...SEED_ISSUES];
+          state.messages = Array.isArray(parsed.messages) ? parsed.messages : [...SEED_MESSAGES];
           state.currentUserId = parsed.currentUserId || null;
           return;
         }
@@ -1265,6 +1520,7 @@ create policy "Admins manage all issues" on public.issues
       state.savedIds = ["job-1"];
       state.users = [...SEED_USERS];
       state.issues = [...SEED_ISSUES];
+      state.messages = [...SEED_MESSAGES];
       state.currentUserId = null;
     }
 
@@ -1276,6 +1532,7 @@ create policy "Admins manage all issues" on public.issues
           savedIds: state.savedIds,
           users: state.users,
           issues: state.issues,
+          messages: state.messages,
           currentUserId: state.currentUserId
         }));
       } catch (e) {}
@@ -1324,15 +1581,19 @@ create policy "Admins manage all issues" on public.issues
       const jobSec = document.getElementById("job-sector");
 
       const regLoc = document.getElementById("reg-location");
+      const accLoc = document.getElementById("acc-location");
       SOUTH_SUDAN_LOCATIONS.forEach(loc => {
         filterLoc.insertAdjacentHTML("beforeend", `<option value="${loc}">${loc}</option>`);
         jobLoc.insertAdjacentHTML("beforeend", `<option value="${loc}">${loc}</option>`);
         regLoc.insertAdjacentHTML("beforeend", `<option value="${loc}">${loc}</option>`);
+        accLoc.insertAdjacentHTML("beforeend", `<option value="${loc}">${loc}</option>`);
       });
 
+      const setSec = document.getElementById("set-sector");
       SECTORS.forEach(sec => {
         filterCat.insertAdjacentHTML("beforeend", `<option value="${sec}">${sec}</option>`);
         jobSec.insertAdjacentHTML("beforeend", `<option value="${sec}">${sec}</option>`);
+        setSec.insertAdjacentHTML("beforeend", `<option value="${sec}">${sec}</option>`);
       });
 
       // Default deadline to 21 days from today
@@ -1344,7 +1605,7 @@ create policy "Admins manage all issues" on public.issues
 
     function switchView(view) {
       state.activeView = view;
-      ["jobs", "saved", "applications", "employer", "admin"].forEach(v => {
+      ["jobs", "saved", "applications", "employer", "admin", "account"].forEach(v => {
         document.getElementById(`view-${v}`).classList.toggle("hidden", v !== view);
       });
       document.querySelectorAll(".nav-btn").forEach(btn => {
@@ -1437,7 +1698,6 @@ create policy "Admins manage all issues" on public.issues
 
     function renderJobs() {
       const filtered = getFilteredJobs();
-      document.getElementById("hero-open-count").textContent = state.jobs.length;
       document.getElementById("results-count").textContent = filtered.length;
       const grid = document.getElementById("jobs-grid");
       const empty = document.getElementById("jobs-empty");
@@ -1463,8 +1723,13 @@ create policy "Admins manage all issues" on public.issues
       }
     }
 
+    function getMyApplications() {
+      const user = getCurrentUser();
+      return state.applications.filter(a => a.isMine || (user && a.email.toLowerCase() === user.email.toLowerCase()));
+    }
+
     function renderMyApplications() {
-      const mine = state.applications.filter(a => a.isMine);
+      const mine = getMyApplications();
       const list = document.getElementById("my-apps-list");
       const empty = document.getElementById("my-apps-empty");
       if (!mine.length) {
@@ -1485,7 +1750,12 @@ create policy "Admins manage all issues" on public.issues
               <p class="text-sm text-slate-600">${job ? `${escapeHtml(job.organization)} • ${escapeHtml(job.location)}` : ""}</p>
               <p class="text-xs text-slate-400">Applied on ${escapeHtml(app.appliedAt)} • ${escapeHtml(app.phone)}</p>
             </div>
-            ${job ? `<button data-open-job="${job.id}" class="self-start sm:self-center px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-200 hover:bg-slate-50">View Role</button>` : ""}
+            <div class="flex items-center gap-2 flex-wrap self-start sm:self-center">
+              <button data-open-cv="${app.id}" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 text-slate-700 hover:bg-slate-50">Inspect CV</button>
+              <button data-open-chat="${app.id}" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700">Reply / Message (${state.messages.filter(m => m.appId === app.id).length})</button>
+              ${job ? `<a href="tel:${escapeHtml(job.employerPhone || "+211920000000")}" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 text-slate-700 hover:bg-slate-50">Call</a>` : ""}
+              ${job ? `<button data-open-job="${job.id}" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 hover:bg-slate-50">View Role</button>` : ""}
+            </div>
           </div>
         `;
       }).join("");
@@ -1541,8 +1811,19 @@ create policy "Admins manage all issues" on public.issues
               </div>
             </div>
             <p class="text-sm text-slate-600 bg-slate-50 rounded-lg p-3 border border-slate-100">${escapeHtml(app.coverNote)}</p>
+            <div class="flex flex-wrap items-center gap-2">
+              <button data-open-cv="${app.id}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200">
+                <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Inspect CV
+              </button>
+              <button data-open-chat="${app.id}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100">
+                <i data-lucide="message-square" class="w-3.5 h-3.5"></i> Message
+              </button>
+              <a href="tel:${escapeHtml(app.phone)}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100">
+                <i data-lucide="phone" class="w-3.5 h-3.5"></i> Call ${escapeHtml(app.phone)}
+              </a>
+            </div>
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-              <span class="text-slate-500">CV: <strong class="text-slate-700">${escapeHtml(app.cvLink || "Not provided")}</strong></span>
+              <span class="text-slate-500">CV: <strong class="text-slate-700">${escapeHtml(app.cvFileName || app.cvLink || "Not provided")}</strong></span>
               <div class="flex items-center gap-2 flex-1 sm:max-w-sm">
                 <input data-note-input="${app.id}" type="text" value="${escapeHtml(app.notes || "")}" placeholder="Add recruiter note..." class="w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
                 <button data-save-note="${app.id}" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold shrink-0">Save Note</button>
@@ -1582,6 +1863,10 @@ create policy "Admins manage all issues" on public.issues
       const user = getCurrentUser();
       const label = document.getElementById("auth-btn-label");
       const banner = document.getElementById("auth-current-banner");
+      const isAdmin = !!(user && user.role === "admin");
+      document.getElementById("nav-admin-btn").classList.toggle("hidden", !isAdmin);
+      document.getElementById("nav-admin-mobile").classList.toggle("hidden", !isAdmin);
+
       if (user) {
         const roleName = user.role.charAt(0).toUpperCase() + user.role.slice(1);
         label.textContent = `${user.name.split(" ")[0]} (${roleName})`;
@@ -1589,6 +1874,14 @@ create policy "Admins manage all issues" on public.issues
         document.getElementById("auth-current-name").textContent = user.name;
         document.getElementById("auth-current-role").textContent = roleName;
         document.getElementById("auth-current-email").textContent = user.email;
+        const cvBox = document.getElementById("profile-cv-box");
+        if (user.role === "employee") {
+          cvBox.classList.remove("hidden");
+          document.getElementById("profile-cv-name").textContent = user.cvFileName || "None uploaded";
+          document.getElementById("btn-inspect-profile-cv").classList.toggle("hidden", !user.cvFileName);
+        } else {
+          cvBox.classList.add("hidden");
+        }
         if (user.role === "employer" && user.organization && !document.getElementById("job-org").value) {
           document.getElementById("job-org").value = user.organization;
         }
@@ -1702,9 +1995,114 @@ create policy "Admins manage all issues" on public.issues
       `).join("");
     }
 
+    function progressStepsHtml(status) {
+      const steps = ["Applied", "Shortlisted", "Interview", "Hired"];
+      if (status === "Rejected") {
+        return `<span class="text-xs font-semibold text-rose-700">Application closed (Not selected)</span>`;
+      }
+      const idx = Math.max(0, steps.indexOf(status));
+      return `
+        <div class="grid grid-cols-4 gap-1.5 pt-2">
+          ${steps.map((st, i) => `
+            <div class="space-y-1">
+              <div class="h-1.5 rounded-full ${i <= idx ? "bg-emerald-500" : "bg-slate-200"}"></div>
+              <p class="text-[10px] font-semibold ${i <= idx ? "text-emerald-700" : "text-slate-400"}">${st}</p>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderAccountView() {
+      const user = getCurrentUser();
+      const guestCard = document.getElementById("account-guest-card");
+      const dash = document.getElementById("account-dashboard");
+      if (!user) {
+        guestCard.classList.remove("hidden");
+        dash.classList.add("hidden");
+        return;
+      }
+      guestCard.classList.add("hidden");
+      dash.classList.remove("hidden");
+
+      const roleName = user.role.charAt(0).toUpperCase() + user.role.slice(1);
+      document.getElementById("acc-role-badge").textContent = roleName;
+      document.getElementById("acc-name").value = user.name || "";
+      document.getElementById("acc-email").value = user.email || "";
+      document.getElementById("acc-phone").value = user.phone || "";
+      document.getElementById("acc-location").value = user.location || SOUTH_SUDAN_LOCATIONS[0];
+      document.getElementById("acc-org-wrap").classList.toggle("hidden", user.role !== "employer");
+      document.getElementById("acc-org").value = user.organization || "";
+      document.getElementById("acc-headline").value = user.headline || "";
+      document.getElementById("acc-skills").value = user.skills || "";
+
+      document.getElementById("acc-cv-card").classList.toggle("hidden", user.role !== "employee");
+      document.getElementById("acc-cv-filename").textContent = user.cvFileName || "None uploaded yet";
+      document.getElementById("btn-acc-inspect-cv").classList.toggle("hidden", !user.cvFileName);
+
+      document.getElementById("set-alerts").checked = user.alerts !== false;
+      document.getElementById("set-visible").checked = user.profileVisible !== false;
+      document.getElementById("set-sector").value = user.preferredSector || "";
+
+      // Application Progress Tracker
+      const apps = user.role === "employer"
+        ? state.applications
+        : getMyApplications();
+      document.getElementById("acc-apps-count").textContent = `${apps.length} application${apps.length === 1 ? "" : "s"}`;
+      const progBox = document.getElementById("acc-progress-list");
+      if (!apps.length) {
+        progBox.innerHTML = `<p class="text-xs text-slate-500 py-4 text-center">No applications yet. Browse jobs to apply.</p>`;
+      } else {
+        progBox.innerHTML = apps.map(app => {
+          const job = state.jobs.find(j => j.id === app.jobId);
+          const msgCount = state.messages.filter(m => m.appId === app.id).length;
+          return `
+            <div class="rounded-xl border border-slate-200 p-4 space-y-2">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h4 class="text-sm font-bold text-slate-900">${job ? escapeHtml(job.title) : "Role"}</h4>
+                  <p class="text-xs text-slate-500">${job ? `${escapeHtml(job.organization)} • ${escapeHtml(job.location)}` : ""} • Applied ${escapeHtml(app.appliedAt)}</p>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border ${statusBadgeClass(app.status)}">${escapeHtml(app.status)}</span>
+                  <button data-open-chat="${app.id}" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700">Reply (${msgCount})</button>
+                  <button data-open-cv="${app.id}" class="px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50">Inspect CV</button>
+                </div>
+              </div>
+              ${progressStepsHtml(app.status)}
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Messages Inbox
+      const inbox = document.getElementById("acc-messages-inbox");
+      const appIds = new Set(apps.map(a => a.id));
+      const relevantApps = apps.filter(a => state.messages.some(m => m.appId === a.id));
+      if (!relevantApps.length) {
+        inbox.innerHTML = `<p class="text-xs text-slate-500 py-4 text-center">No messages yet. Click Message on any application to start chatting.</p>`;
+      } else {
+        inbox.innerHTML = relevantApps.map(app => {
+          const job = state.jobs.find(j => j.id === app.jobId);
+          const thread = state.messages.filter(m => m.appId === app.id);
+          const last = thread[thread.length - 1];
+          return `
+            <div class="rounded-xl border border-slate-200 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50">
+              <div class="space-y-0.5">
+                <p class="text-xs font-bold text-slate-900">${job ? escapeHtml(job.title) : "Role"} — ${escapeHtml(last.senderName)}</p>
+                <p class="text-xs text-slate-600 line-clamp-2">"${escapeHtml(last.text)}"</p>
+                <p class="text-[10px] text-slate-400">${escapeHtml(last.sentAt)} • ${thread.length} message${thread.length === 1 ? "" : "s"}</p>
+              </div>
+              <button data-open-chat="${app.id}" class="self-start sm:self-center px-3.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 shrink-0">Reply</button>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
     function renderBadges() {
       const savedCount = state.savedIds.filter(id => state.jobs.some(j => j.id === id && !j.suspended)).length;
-      const myAppsCount = state.applications.filter(a => a.isMine).length;
+      const myAppsCount = getMyApplications().length;
       const openIssuesCount = state.issues.filter(i => i.status === "Open" || i.status === "In Review").length;
       document.getElementById("badge-saved").textContent = savedCount;
       document.getElementById("badge-saved-mobile").textContent = savedCount;
@@ -1722,6 +2120,7 @@ create policy "Admins manage all issues" on public.issues
       renderMyApplications();
       renderEmployerHub();
       renderAdminConsole();
+      renderAccountView();
       if (window.lucide) lucide.createIcons();
     }
 
@@ -1739,10 +2138,23 @@ create policy "Admins manage all issues" on public.issues
       document.getElementById("modal-job-summary").textContent = job.summary;
       document.getElementById("modal-job-reqs").innerHTML = job.requirements.map(r => `<li>${escapeHtml(r)}</li>`).join("");
       const user = getCurrentUser();
+      const hint = document.getElementById("app-saved-cv-hint");
+      const gate = document.getElementById("apply-auth-gate");
+      const appSec = document.getElementById("apply-section");
+      gate.classList.toggle("hidden", !!user);
+      appSec.classList.toggle("hidden", !user);
       if (user) {
         if (!document.getElementById("app-name").value) document.getElementById("app-name").value = user.name || "";
         if (!document.getElementById("app-email").value) document.getElementById("app-email").value = user.email || "";
         if (!document.getElementById("app-phone").value) document.getElementById("app-phone").value = user.phone || "";
+        if (user.cvFileName) {
+          hint.textContent = `Using your account CV (${user.cvFileName}) unless you upload a new file.`;
+          hint.classList.remove("hidden");
+        } else {
+          hint.classList.add("hidden");
+        }
+      } else {
+        hint.classList.add("hidden");
       }
       document.getElementById("modal-job").classList.remove("hidden");
     }
@@ -1858,8 +2270,25 @@ create policy "Admins manage all issues" on public.issues
       });
 
       // Apply form
-      document.getElementById("apply-form").addEventListener("submit", e => {
+      document.getElementById("apply-form").addEventListener("submit", async e => {
         e.preventDefault();
+        const user = getCurrentUser();
+        if (!user) {
+          showToast("Please sign in or create an account first.");
+          document.getElementById("modal-job").classList.add("hidden");
+          document.getElementById("modal-auth").classList.remove("hidden");
+          return;
+        }
+        const fileInput = document.getElementById("app-cv-file");
+        let cvFileName = user?.cvFileName || "";
+        let cvFileType = user?.cvFileType || "";
+        let cvDataUrl = user?.cvDataUrl || "";
+        if (fileInput.files && fileInput.files[0]) {
+          const parsed = await readUploadedFile(fileInput.files[0]);
+          cvFileName = parsed.name;
+          cvFileType = parsed.type;
+          cvDataUrl = parsed.dataUrl;
+        }
         const newApp = {
           id: "app-" + Date.now(),
           jobId: state.selectedJobId,
@@ -1868,6 +2297,9 @@ create policy "Admins manage all issues" on public.issues
           phone: document.getElementById("app-phone").value.trim(),
           yearsExp: Number(document.getElementById("app-exp").value) || 0,
           cvLink: document.getElementById("app-cv").value.trim(),
+          cvFileName,
+          cvFileType,
+          cvDataUrl,
           coverNote: document.getElementById("app-note").value.trim(),
           status: "Applied",
           notes: "",
@@ -1954,6 +2386,91 @@ create policy "Admins manage all issues" on public.issues
       });
     }
 
+    function readUploadedFile(file) {
+      return new Promise(resolve => {
+        if (!file) return resolve({ name: "", type: "", dataUrl: "" });
+        if (file.size > 1500000) {
+          showToast("File is over 1.5 MB; saved filename reference.");
+          return resolve({ name: file.name, type: file.type, dataUrl: "" });
+        }
+        const reader = new FileReader();
+        reader.onload = () => resolve({ name: file.name, type: file.type, dataUrl: reader.result || "" });
+        reader.onerror = () => resolve({ name: file.name, type: file.type, dataUrl: "" });
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function openChatModal(appId) {
+      const app = state.applications.find(a => a.id === appId);
+      if (!app) return;
+      const job = state.jobs.find(j => j.id === app.jobId);
+      state.activeChatAppId = appId;
+      const user = getCurrentUser();
+      const viewerIsEmployer = user ? user.role === "employer" : state.activeView === "employer";
+      document.getElementById("chat-title").textContent = viewerIsEmployer
+        ? `Chat with ${app.applicantName}`
+        : `Chat with ${job ? job.organization : "Employer"}`;
+      document.getElementById("chat-subtitle").textContent = job ? `${job.title} • ${job.location}` : "";
+      const phone = viewerIsEmployer ? app.phone : (job?.employerPhone || "+211 920 000 000");
+      document.getElementById("chat-call-link").href = `tel:${phone}`;
+      renderChatMessages();
+      document.getElementById("modal-chat").classList.remove("hidden");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderChatMessages() {
+      const box = document.getElementById("chat-messages");
+      const thread = state.messages.filter(m => m.appId === state.activeChatAppId);
+      if (!thread.length) {
+        box.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">No messages yet. Start the conversation below.</p>`;
+        return;
+      }
+      const user = getCurrentUser();
+      const myRole = user ? user.role : (state.activeView === "employer" ? "employer" : "employee");
+      box.innerHTML = thread.map(m => {
+        const isMine = m.senderRole === myRole;
+        return `
+          <div class="flex flex-col ${isMine ? "items-end" : "items-start"}">
+            <span class="text-[10px] text-slate-400 mb-0.5">${escapeHtml(m.senderName)} • ${escapeHtml(m.sentAt)}</span>
+            <div class="max-w-[80%] rounded-2xl px-3.5 py-2 text-sm ${isMine ? "bg-emerald-600 text-white" : "bg-white border border-slate-200 text-slate-800"}">
+              ${escapeHtml(m.text)}
+            </div>
+          </div>
+        `;
+      }).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function openCvModal({ title, fileName, fileType, dataUrl, link }) {
+      document.getElementById("cv-modal-title").textContent = title || "Resume / CV Inspector";
+      document.getElementById("cv-modal-subtitle").textContent = fileName || link || "No CV file attached";
+      const dl = document.getElementById("cv-download-link");
+      const body = document.getElementById("cv-modal-body");
+      if (dataUrl) {
+        dl.href = dataUrl;
+        dl.download = fileName || "resume";
+        dl.classList.remove("hidden");
+        if (fileType === "application/pdf" || (fileName && fileName.toLowerCase().endsWith(".pdf"))) {
+          body.innerHTML = `<iframe src="${dataUrl}" class="w-full h-[60vh] rounded-xl border border-slate-200 bg-white"></iframe>`;
+        } else if (fileType && fileType.startsWith("image/")) {
+          body.innerHTML = `<img src="${dataUrl}" alt="Uploaded CV" class="max-w-full h-auto mx-auto rounded-xl border border-slate-200" />`;
+        } else {
+          body.innerHTML = `<div class="bg-white rounded-xl border border-slate-200 p-6 text-center space-y-2">
+            <p class="text-sm font-semibold text-slate-800">${escapeHtml(fileName)}</p>
+            <p class="text-xs text-slate-500">Click Download above to open this document locally.</p>
+          </div>`;
+        }
+      } else {
+        dl.classList.add("hidden");
+        body.innerHTML = `<div class="bg-white rounded-xl border border-slate-200 p-6 text-center space-y-2">
+          <p class="text-sm font-semibold text-slate-800">${escapeHtml(fileName || link || "No CV uploaded yet")}</p>
+          <p class="text-xs text-slate-500">${link && link.startsWith("http") ? `<a href="${escapeHtml(link)}" target="_blank" rel="noopener" class="text-emerald-700 underline">Open external CV link</a>` : "This sample/text entry has no embedded file preview—upload a PDF or image CV to preview it inline."}</p>
+        </div>`;
+      }
+      document.getElementById("modal-cv").classList.remove("hidden");
+      if (window.lucide) lucide.createIcons();
+    }
+
     function openIssueModal(preselectJobId = "") {
       const sel = document.getElementById("issue-job");
       sel.innerHTML = `<option value="">General Platform Issue</option>` +
@@ -1984,18 +2501,25 @@ create policy "Admins manage all issues" on public.issues
         radio.addEventListener("change", e => {
           const isEmp = e.target.value === "employer";
           document.getElementById("reg-org-wrap").classList.toggle("hidden", !isEmp);
+          document.getElementById("reg-cv-wrap").classList.toggle("hidden", isEmp);
           document.getElementById("reg-org").required = isEmp;
         });
       });
 
-      document.getElementById("register-form").addEventListener("submit", e => {
+      document.getElementById("register-form").addEventListener("submit", async e => {
         e.preventDefault();
-        const role = document.querySelector('input[name="reg-role"]:checked').value;
         const email = document.getElementById("reg-email").value.trim().toLowerCase();
         if (state.users.some(u => u.email.toLowerCase() === email)) {
           showToast("An account with that email already exists — try Sign In.");
           switchAuthTab("signin");
           return;
+        }
+        const selectedRole = document.querySelector('input[name="reg-role"]:checked').value;
+        const role = ADMIN_EMAILS.includes(email) ? "admin" : selectedRole;
+        const cvInput = document.getElementById("reg-cv-file");
+        let cvInfo = { name: "", type: "", dataUrl: "" };
+        if (role === "employee" && cvInput.files && cvInput.files[0]) {
+          cvInfo = await readUploadedFile(cvInput.files[0]);
         }
         const newUser = {
           id: "usr-" + Date.now(),
@@ -2005,6 +2529,9 @@ create policy "Admins manage all issues" on public.issues
           location: document.getElementById("reg-location").value,
           role,
           organization: role === "employer" ? document.getElementById("reg-org").value.trim() : "",
+          cvFileName: cvInfo.name,
+          cvFileType: cvInfo.type,
+          cvDataUrl: cvInfo.dataUrl,
           password: document.getElementById("reg-password").value,
           status: "Active"
         };
@@ -2013,9 +2540,33 @@ create policy "Admins manage all issues" on public.issues
         saveState();
         e.target.reset();
         document.getElementById("reg-org-wrap").classList.add("hidden");
+        document.getElementById("reg-cv-wrap").classList.remove("hidden");
         document.getElementById("modal-auth").classList.add("hidden");
-        switchView(role === "employer" ? "employer" : "jobs");
+        switchView(role === "admin" ? "admin" : role === "employer" ? "employer" : "jobs");
         showToast(`Welcome ${newUser.name}! Signed in as ${role}.`);
+      });
+
+      document.getElementById("profile-cv-file").addEventListener("change", async e => {
+        const user = getCurrentUser();
+        if (!user || !e.target.files || !e.target.files[0]) return;
+        const parsed = await readUploadedFile(e.target.files[0]);
+        user.cvFileName = parsed.name;
+        user.cvFileType = parsed.type;
+        user.cvDataUrl = parsed.dataUrl;
+        saveState();
+        renderAuthUI();
+        showToast(`Saved "${parsed.name}" to your account`);
+      });
+
+      document.getElementById("btn-inspect-profile-cv").addEventListener("click", () => {
+        const user = getCurrentUser();
+        if (user) openCvModal({
+          title: `${user.name} — Account Resume/CV`,
+          fileName: user.cvFileName,
+          fileType: user.cvFileType,
+          dataUrl: user.cvDataUrl,
+          link: ""
+        });
       });
 
       document.getElementById("signin-form").addEventListener("submit", e => {
@@ -2169,10 +2720,157 @@ create policy "Admins manage all issues" on public.issues
       });
     }
 
+    function bindMessagingAndCvEvents() {
+      // Gate & Account guest buttons
+      document.getElementById("btn-gate-register").addEventListener("click", () => {
+        document.getElementById("modal-job").classList.add("hidden");
+        switchAuthTab("register");
+        document.getElementById("modal-auth").classList.remove("hidden");
+      });
+      document.getElementById("btn-gate-signin").addEventListener("click", () => {
+        document.getElementById("modal-job").classList.add("hidden");
+        switchAuthTab("signin");
+        document.getElementById("modal-auth").classList.remove("hidden");
+      });
+      document.getElementById("btn-acc-register").addEventListener("click", () => {
+        switchAuthTab("register");
+        document.getElementById("modal-auth").classList.remove("hidden");
+      });
+      document.getElementById("btn-acc-signin").addEventListener("click", () => {
+        switchAuthTab("signin");
+        document.getElementById("modal-auth").classList.remove("hidden");
+      });
+      document.getElementById("btn-acc-signout").addEventListener("click", () => {
+        state.currentUserId = null;
+        saveState();
+        renderAll();
+        showToast("Signed out");
+      });
+
+      // Account Profile, CV, & Settings
+      document.getElementById("account-profile-form").addEventListener("submit", e => {
+        e.preventDefault();
+        const user = getCurrentUser();
+        if (!user) return;
+        user.name = document.getElementById("acc-name").value.trim();
+        user.phone = document.getElementById("acc-phone").value.trim();
+        user.location = document.getElementById("acc-location").value;
+        if (user.role === "employer") user.organization = document.getElementById("acc-org").value.trim();
+        user.headline = document.getElementById("acc-headline").value.trim();
+        user.skills = document.getElementById("acc-skills").value.trim();
+        saveState();
+        renderAll();
+        showToast("Profile updated");
+      });
+
+      document.getElementById("acc-cv-upload").addEventListener("change", async e => {
+        const user = getCurrentUser();
+        if (!user || !e.target.files || !e.target.files[0]) return;
+        const parsed = await readUploadedFile(e.target.files[0]);
+        user.cvFileName = parsed.name;
+        user.cvFileType = parsed.type;
+        user.cvDataUrl = parsed.dataUrl;
+        saveState();
+        renderAll();
+        showToast(`Uploaded "${parsed.name}"`);
+      });
+
+      document.getElementById("btn-acc-inspect-cv").addEventListener("click", () => {
+        const user = getCurrentUser();
+        if (user) openCvModal({
+          title: `${user.name} — Resume / CV`,
+          fileName: user.cvFileName,
+          fileType: user.cvFileType,
+          dataUrl: user.cvDataUrl,
+          link: ""
+        });
+      });
+
+      document.getElementById("account-settings-form").addEventListener("submit", e => {
+        e.preventDefault();
+        const user = getCurrentUser();
+        if (!user) return;
+        user.alerts = document.getElementById("set-alerts").checked;
+        user.profileVisible = document.getElementById("set-visible").checked;
+        user.preferredSector = document.getElementById("set-sector").value;
+        const newPw = document.getElementById("set-new-password").value;
+        if (newPw) {
+          user.password = newPw;
+          document.getElementById("set-new-password").value = "";
+        }
+        saveState();
+        renderAll();
+        showToast("Account settings saved");
+      });
+
+      // Quick-reply chips in chat modal
+      document.querySelectorAll("[data-quick-reply]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.getElementById("chat-input").value = btn.dataset.quickReply;
+          document.getElementById("chat-input").focus();
+        });
+      });
+
+      document.getElementById("btn-close-chat").addEventListener("click", () => {
+        document.getElementById("modal-chat").classList.add("hidden");
+      });
+      document.getElementById("modal-chat").addEventListener("click", e => {
+        if (e.target.id === "modal-chat") e.target.classList.add("hidden");
+      });
+      document.getElementById("chat-form").addEventListener("submit", e => {
+        e.preventDefault();
+        const text = document.getElementById("chat-input").value.trim();
+        if (!text || !state.activeChatAppId) return;
+        const user = getCurrentUser();
+        const senderRole = user ? user.role : (state.activeView === "employer" ? "employer" : "employee");
+        const senderName = user ? (user.organization || user.name) : (senderRole === "employer" ? "Employer" : "Applicant");
+        state.messages.push({
+          id: "msg-" + Date.now(),
+          appId: state.activeChatAppId,
+          senderRole,
+          senderName,
+          text,
+          sentAt: new Date().toISOString().slice(0, 16).replace("T", " ")
+        });
+        saveState();
+        document.getElementById("chat-input").value = "";
+        renderChatMessages();
+      });
+
+      document.getElementById("btn-close-cv").addEventListener("click", () => {
+        document.getElementById("modal-cv").classList.add("hidden");
+      });
+      document.getElementById("modal-cv").addEventListener("click", e => {
+        if (e.target.id === "modal-cv") e.target.classList.add("hidden");
+      });
+
+      document.body.addEventListener("click", e => {
+        const chatBtn = e.target.closest("[data-open-chat]");
+        if (chatBtn) {
+          openChatModal(chatBtn.dataset.openChat);
+          return;
+        }
+        const cvBtn = e.target.closest("[data-open-cv]");
+        if (cvBtn) {
+          const app = state.applications.find(a => a.id === cvBtn.dataset.openCv);
+          if (app) {
+            openCvModal({
+              title: `${app.applicantName} — Resume / CV`,
+              fileName: app.cvFileName,
+              fileType: app.cvFileType,
+              dataUrl: app.cvDataUrl,
+              link: app.cvLink
+            });
+          }
+        }
+      });
+    }
+
     loadState();
     populateDropdowns();
     bindEvents();
     bindAuthAndAdminEvents();
+    bindMessagingAndCvEvents();
     switchAuthTab("register");
     switchEmployerTab("pipeline");
     switchAdminTab("issues");
